@@ -1,20 +1,20 @@
 # Face SDK Ionic Capacitor demo (Android + iOS only)
 
-Deployable demo using the published Capacitor binder (no local `New_SDKs` path).
+Published Capacitor binder:
 
 ```json
-"@identixia/facesdk-capacitor": "github:identixia-IDV/facesdk-ionic-capacitor#v1.3.0-beta.4"
+"@identixia/facesdk-capacitor": "github:identixia-IDV/facesdk-ionic-capacitor#v1.3.0-beta.7"
 ```
 
-Native hosts live in committed `android/` and `ios/` folders. There is no web-only deploy target for Face SDK.
+Native hosts are committed under `android/` and `ios/`.
 
 ## Prerequisites
 
 | Platform | Requirements |
 | --- | --- |
 | Both | Node 18+ |
-| Android | Android Studio, JDK 17, `minSdk 24`, `gpr.user` / `gpr.key` |
-| iOS | macOS + Xcode 15+, CocoaPods, **physical arm64**, iOS 15+ |
+| Android | Android Studio / SDK, JDK 17, `minSdk 24`, `gpr.user` / `gpr.key` |
+| iOS | **macOS** + Xcode 15+, CocoaPods, **physical arm64**, iOS 15+ |
 
 ### GitHub Packages (Android)
 
@@ -26,49 +26,41 @@ gpr.key=ghp_…   # read:packages
 
 ### License
 
-Open **Settings** in the app, paste a license for `com.identixia.facesdk.demo`, or email the machine code to [contact@identixia.com](mailto:contact@identixia.com).
+Uses the same ids and evaluation keys as the native demos:
+
+- Android application id: `com.identixia.facefullsdk`
+- iOS bundle id: `com.identixia.facefullsdk.app`
+
+Keys are in `src/data/demoLicense.ts` (override in **Settings** if needed).
 
 ## Install + sync
 
 ```bash
 cd face-recognition-liveness-sdk-ionic-capacitor
 npm install
-npm run sync          # vite build → dist, then cap sync into android/ + ios/
+npm run sync
 ```
 
 ## Run — Android
 
 ```bash
-npm run sync
-npx cap open android
-# In Android Studio: select a device/emulator (API 24+) → Run
-```
+# If another demo with the same applicationId is installed:
+adb uninstall com.identixia.facefullsdk
 
-Or from the CLI (device connected):
-
-```bash
+npm run android
+# or:
 npx cap run android
+# or CLI:
+cd android && ./gradlew :app:installDebug
 ```
 
-## Run — iOS
-
-On a Mac:
+## Run — iOS (Mac only)
 
 ```bash
-npm run sync
-npx cap open ios
-```
-
-In Xcode:
-
-1. Add SPM package `https://github.com/identixia-IDV/facesdk-ios.git` **1.3.0** → product **IdentixiaFaceEngine** on the **App** target (if not already linked via the plugin).
-2. Select a **physical arm64** device and Run.
-
-```bash
-npx cap run ios --target <device-udid>
+npm run ios
+# In Xcode: SPM facesdk-ios @ 1.3.0 → IdentixiaFaceEngine, physical arm64 device
 ```
 
 ## Notes
 
-- Camera / photo-library usage strings and Android permissions are set for `@capacitor/camera`.
-- `npm run dev` is Vite-only for UI iteration; Face SDK native APIs require the Android or iOS host.
+- `npm run dev` is Vite UI only — Face SDK needs the native host.
