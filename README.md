@@ -3,7 +3,7 @@
 Published Capacitor binder:
 
 ```json
-"@identixia/facesdk-capacitor": "github:identixia-IDV/facesdk-ionic-capacitor#v1.3.0-beta.7"
+"@identixia/facesdk-capacitor": "github:identixia-IDV/facesdk-ionic-capacitor#v1.3.0-beta.9"
 ```
 
 Native hosts are committed under `android/` and `ios/`.
